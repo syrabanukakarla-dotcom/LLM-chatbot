@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f8">
+    <title>Local Knowledge — Private document chat</title>
+    <link rel="stylesheet" href="/static/styles.css?v=3">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Local Knowledge home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32"><path d="M7 6.5A3.5 3.5 0 0 1 10.5 3H25v21H10.5A3.5 3.5 0 0 0 7 27.5z"/><path d="M7 7h15M12 11h7M12 15h7M12 19h5"/></svg>
+          </span>
+          <span><strong>Local Knowledge</strong><small>Private document chat</small></span>
+        </a>
+
+        <div class="sidebar-content">
+          <div class="section-heading">
+            <span>Your library</span>
+            <span class="doc-count" id="doc-count">0</span>
+          </div>
+          <label class="upload-button" for="file-input">
+            <span aria-hidden="true">＋</span> Add documents
+          </label>
+          <input id="file-input" type="file" accept=".pdf,.docx,.txt,.csv,.md,.markdown" multiple hidden>
+          <div class="upload-note">PDF, DOCX, TXT, CSV, MD · up to 25 MB each</div>
+
+          <div class="document-list" id="document-list" aria-live="polite"></div>
+          <div class="empty-library" id="empty-library">
+            <span class="empty-icon" aria-hidden="true">▤</span>
+            <strong>Your library is empty</strong>
+            <span>Add documents to start asking questions.</span>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <div class="privacy-card">
+            <span class="privacy-icon" aria-hidden="true">◈</span>
+            <span><strong>Private by design</strong><small>Your files stay on this device.</small></span>
+          </div>
+          <div class="model-status" id="model-status">
+            <span class="status-dot"></span>
+            <span>Checking local models…</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-panel">
+        <header class="topbar">
+          <div class="mobile-brand"><span class="brand-mark" aria-hidden="true">L</span> Local Knowledge</div>
+          <div class="topbar-caption"><span class="local-indicator"></span> Running locally</div>
+          <button class="text-button" id="clear-chat" type="button" title="Clear conversation history">
+            <span aria-hidden="true">↺</span> Clear chat
+          </button>
+        </header>
+
+        <section class="chat-scroll" id="chat-scroll">
+          <div class="welcome" id="welcome">
+            <div class="welcome-symbol" aria-hidden="true">
+              <svg viewBox="0 0 52 52"><path d="M12 9.5A5.5 5.5 0 0 1 17.5 4H42v35H17.5A5.5 5.5 0 0 0 12 44.5z"/><path d="M12 10h25M19 18h12M19 24h12M19 30h8"/></svg>
+            </div>
+            <div class="eyebrow">YOUR PERSONAL KNOWLEDGE SPACE</div>
+            <h1>Answers live in<br><span>your documents.</span></h1>
+            <p>Bring your files together. Ask a question, and get a thoughtful answer with sources you can verify.</p>
+            <button class="welcome-upload" type="button" id="welcome-upload">
+              <span aria-hidden="true">＋</span> Upload your first documents
+            </button>
+            <div class="suggestions">
+              <span>Try asking</span>
+              <button type="button" data-question="What are the main takeaways?">What are the main takeaways?</button>
+              <button type="button" data-question="Summarize these documents for me.">Summarize these documents</button>
+            </div>
+          </div>
+          <div class="messages" id="messages" aria-live="polite"></div>
+        </section>
+
+        <footer class="composer-area">
+          <div class="composer-wrap">
+            <form class="composer" id="chat-form">
+              <textarea id="question-input" rows="1" placeholder="Ask anything about your documents…" aria-label="Ask about your documents" maxlength="4000"></textarea>
+              <button class="send-button" id="send-button" type="submit" aria-label="Send question">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13M10 4l6 6-6 6"/></svg>
+              </button>
+            </form>
+            <div class="composer-meta"><span>Answers are grounded in your uploaded files.</span><span>Enter to send · Shift + Enter for a new line</span></div>
+          </div>
+        </footer>
+      </main>
+    </div>
+    <div class="toast-region" id="toast-region" aria-live="assertive"></div>
+    <script src="/static/app.js?v=3" defer></script>
+  </body>
+</html>
